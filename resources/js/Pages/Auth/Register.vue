@@ -2,9 +2,9 @@
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import {Head, Link, useForm} from '@inertiajs/vue3';
+import AppButton from "@/Components/AppButton.vue";
 
 const form = useForm({
     name: '',
@@ -24,11 +24,25 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Register" />
+        <Head title="Register"/>
+
+        <div class="mb-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+            <div class="mb-1 inline-flex items-center gap-2 text-sm font-semibold text-slate-800">
+                <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                Creative2 To-Do Demo
+            </div>
+            <p class="text-sm leading-6 text-slate-600">
+                Thanks again for a great first chat, John! This build showcases a simple Laravel + Vue app with a clean
+                UI and a few fun tweaks. Enjoy!
+                <br>
+                <br>
+                - Brendan
+            </p>
+        </div>
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="name" value="Name" />
+                <InputLabel for="name" value="Name"/>
 
                 <TextInput
                     id="name"
@@ -40,11 +54,11 @@ const submit = () => {
                     autocomplete="name"
                 />
 
-                <InputError class="mt-2" :message="form.errors.name" />
+                <InputError class="mt-2" :message="form.errors.name"/>
             </div>
 
             <div class="mt-4">
-                <InputLabel for="email" value="Email" />
+                <InputLabel for="email" value="Email"/>
 
                 <TextInput
                     id="email"
@@ -55,11 +69,11 @@ const submit = () => {
                     autocomplete="username"
                 />
 
-                <InputError class="mt-2" :message="form.errors.email" />
+                <InputError class="mt-2" :message="form.errors.email"/>
             </div>
 
             <div class="mt-4">
-                <InputLabel for="password" value="Password" />
+                <InputLabel for="password" value="Password"/>
 
                 <TextInput
                     id="password"
@@ -70,7 +84,7 @@ const submit = () => {
                     autocomplete="new-password"
                 />
 
-                <InputError class="mt-2" :message="form.errors.password" />
+                <InputError class="mt-2" :message="form.errors.password"/>
             </div>
 
             <div class="mt-4">
@@ -101,14 +115,10 @@ const submit = () => {
                 >
                     Already registered?
                 </Link>
-
-                <PrimaryButton
-                    class="ms-4"
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    Register
-                </PrimaryButton>
+                <AppButton label="Register" class="ms-4"
+                           :class="{ 'opacity-25': form.processing }"
+                           :disabled="form.processing"
+                />
             </div>
         </form>
     </GuestLayout>
